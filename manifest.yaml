@@ -1,0 +1,16 @@
+
+# This manifest file is used to define the configuration for the Airflow DAGs related to customer care emails in the DHAP-42 project.
+dataset_name: customer_care_emails
+description: >
+  Customer care email records sourced from Hugging Face (rtweera/customer_care_emails)
+source: https://huggingface.co/datasets/rtweera/customer_care_emails
+owner: empire
+status: active
+created: 2024-07-06
+project: DHAP-42
+pipeline: csv_to_parquet_minio
+destination: minio
+destination_bucket: customer-care-bucket
+destination_prefix: customer_care_emails/
+partition_column: category
+

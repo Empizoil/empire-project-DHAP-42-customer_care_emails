@@ -1,0 +1,74 @@
+# schema_contract.yaml
+# schema contract for the customer care emails dataset
+# the DAG will validate the schema of the dataset against this contract before processing
+# A mismatch causes DAG failure before any data is written.
+
+version: 1.0
+dataset: customer_care_emails
+
+columns:
+   - name: subject
+     data_type: string
+     nullable: false
+     description: The subject line of the customer care email.
+
+   - name: sender
+     data_type: string
+     nullable: false
+     description: The email address of the sender.
+
+   - name: receiver
+     data_type: string
+     nullable: false
+     description: The email address of the receiver.
+   
+   - name: timestamp
+     data_type: timestamp
+     nullable: false
+     description: The timestamp when the email was sent.
+
+   - name: message_body
+     data_type: string
+     nullable: false
+     description: The body content of the customer care email.
+
+   - name: thread_id
+     data_type: string
+     nullable: false
+     description: The unique identifier for the email thread, if applicable.
+
+   - name: email_types
+     data_type: string
+     nullable: false
+     description: A list of email types or categories associated with the email (e.g., complaint, inquiry, feedback).
+
+   - name: email_status
+     data_type: string
+     nullable: false
+     description: The status of the email (e.g., sent, received, read).
+
+   - name: email_criticality
+     data_type: string
+     nullable: false
+     description: The criticality level of the email (e.g., high, medium, low).
+
+   - name: product_types
+     data_type: string
+     nullable: false
+     description: A list of product types or categories associated with the email (e.g., electronics, clothing, software).
+
+   - name: agent_effectivity
+     data_type: string
+     nullable: false
+     description: A measure of the effectiveness of the customer care agent handling the email.
+
+   - name: agent_efficiency
+     data_type: string
+     nullable: false
+     description: A measure of the efficiency of the customer care agent handling the email.
+
+   - name: customer_satisfaction
+     data_type: float64
+     nullable: false
+     description: A measure of the customer's satisfaction with the response to the email.
+
